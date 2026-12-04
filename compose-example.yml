@@ -1,0 +1,13 @@
+# Merge into your existing blog compose file; do not overwrite it.
+services:
+  room-planner:
+    build: ./room-planner
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - room_planner_data:/app/data
+    # If your nginx service uses an explicit network, attach this service
+    # to that same network as well (instead of only the default network).
+volumes:
+  room_planner_data:
